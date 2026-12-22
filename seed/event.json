@@ -1,0 +1,25 @@
+{
+  "teams": [],
+  "settings": {
+    "presentedBy": "",
+    "sponsors": [],
+    "purse": 5000000,
+    "basePrice": 100000,
+    "retainedPrice": 500000,
+    "squadSize": 8,
+    "slabs": [
+      {
+        "upTo": 500000,
+        "step": 50000
+      },
+      {
+        "upTo": null,
+        "step": 100000
+      }
+    ],
+    "eventName": "JITO Bhavnagar Cricket Auction",
+    "organiser": "JITO Bhavnagar Main Wing"
+  },
+  "version": 1,
+  "liveEdits": []
+}

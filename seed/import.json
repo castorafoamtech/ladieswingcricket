@@ -1,14 +1,18 @@
 {
   "sheetUrl": "",
   "owners": {},
-  "exclude": [],
+  "exclude": [
+    "yes agree with all comeety rule",
+    "piyush",
+    "vishwas shah",
+    "mittal k shah",
+    "mittal shah"
+  ],
   "photoFocus": {},
   "retained": {},
-  "rename": {
-    "yes agree with all comeety rule": "Piyush"
-  },
+  "rename": {},
   "pins": [],
   "levels": {},
-  "waitlistNote": "",
+  "waitlistNote": "Waiting list: Vishwas Shah, Mittal K Shah",
   "closedAfter": ""
 }

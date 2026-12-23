@@ -808,3 +808,8 @@ nav.main a{padding:10px 12px;letter-spacing:.1em}
 .hero-brand .title-sp img{height:72px;background:#fff}
 .hero-brand .title-sp img.wide{height:72px}
 @media (max-width:640px){.hero-brand .title-sp img,.hero-brand .title-sp img.wide{height:56px}}
+.hero-brand .sp-stack{display:flex;flex-direction:column;gap:8px;padding-left:14px;margin-left:4px;border-left:1px solid rgb(var(--fg) / .18)}
+.hero-brand .sp-stack .title-sp{border-left:0;padding-left:0;margin-left:0;justify-content:flex-start}
+.hero-brand .sp-stack .title-sp small{min-width:110px;text-align:right}
+.hero-brand .sp-stack .title-sp:nth-child(n+2) img{height:56px}
+@media (max-width:640px){.hero-brand .sp-stack{border-left:0;padding-left:0;margin-left:0;width:100%;align-items:center}.hero-brand .sp-stack .title-sp small{min-width:0}}

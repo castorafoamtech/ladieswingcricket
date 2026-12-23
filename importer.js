@@ -53,6 +53,9 @@ export function photoUrl(raw) {
 export function normalizeLevel(v) {
   const s = String(v || '').trim().toLowerCase();
   if (!s) return 'no';
+  if (/district|state|national|ranji|professional/.test(s)) return 'yes';
+  if (/local|college|school|university|club/.test(s)) return 'sometimes';
+  if (/friendly|fun/.test(s)) return 'rarely';
   if (/first time|never|new to|^no\b/.test(s)) return 'no';
   if (/childhood|rare|seldom|hardly|used to/.test(s)) return 'rarely';
   if (/month|year|some|occasion|ocassion|once/.test(s)) return 'sometimes';
@@ -71,7 +74,7 @@ export function detectMapping(headers) {
   return {
     name: find(/^(player\s*)?name$/, /full\s*name/, /name/),
     photo: find(/photo/, /image/, /picture/, /pic\b/, /selfie/),
-    level: find(/how often/, /regular/, /play.*(regular|often|frequen)/, /often/, /frequen/, /level/, /experience/),
+    level: find(/highest level/, /how often/, /play.*(often|frequen)/, /often/, /frequen/, /level/, /experience/),
     basePrice: find(/base\s*price/, /base/),
     category: find(/categor/, /gender/, /group/),
   };

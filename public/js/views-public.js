@@ -4,7 +4,7 @@ import { sfx, countTo, popEl } from './fx.js';
 
 export const levelBadge = (p) => {
   const lv = LEVEL[p.level] || LEVEL.no;
-  return `<div class="level" style="--c:${lv.color}"><div><div class="lab">How often do you play cricket?</div><div class="val">${lv.label}</div></div><div class="dots">${[1, 2, 3, 4].map((n) => `<i class="${n <= lv.dots ? 'f' : ''}"></i>`).join('')}</div></div>`;
+  return `<div class="level" style="--c:${lv.color}"><div><div class="lab">Highest level of cricket played</div><div class="val">${lv.label}</div></div><div class="dots">${[1, 2, 3, 4].map((n) => `<i class="${n <= lv.dots ? 'f' : ''}"></i>`).join('')}</div></div>`;
 };
 
 /* ======================= HOME ======================= */
@@ -242,9 +242,9 @@ export function playersView(openPlayer) {
     return `<div class="page-title"><h1>The <em>players</em></h1><p>Browse every player. Click a photo to open and flip through.</p></div>
     <div class="toolbar glass"><div class="grp">${tab('all', 'All', c.total)}${tab('pending', 'Pending', c.pending)}${tab('retained', 'Captains', c.retained)}${tab('sold', 'Sold', c.sold)}${tab('unsold', 'Unsold', c.unsold)}</div>
       <input class="input" id="fq" placeholder="Search name…" value="${esc(F.q)}">
-      <select class="select" id="fl"><option value="all">How often: any</option>${Object.entries(LEVEL).map(([k, v]) => `<option value="${k}" ${F.level === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
+      <select class="select" id="fl"><option value="all">Level: any</option>${Object.entries(LEVEL).map(([k, v]) => `<option value="${k}" ${F.level === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select>
       <select class="select" id="ft"><option value="all">All teams</option>${s.teams.map((t) => `<option value="${t.id}" ${F.team === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
-      <select class="select" id="fs">${[['name', 'Sort: Name'], ['level', 'Sort: How often she plays'], ['price', 'Sort: Price'], ['recent', 'Sort: Recently sold'], ['team', 'Sort: Team'], ['random', 'Shuffle']].map(([k, l]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <select class="select" id="fs">${[['name', 'Sort: Name'], ['level', 'Sort: Cricket level'], ['price', 'Sort: Price'], ['recent', 'Sort: Recently sold'], ['team', 'Sort: Team'], ['random', 'Shuffle']].map(([k, l]) => `<option value="${k}" ${F.sort === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <span class="chip" id="fcount" style="margin-left:auto"></span></div><div id="plist"></div>`;
   };
   const paint = (s) => {

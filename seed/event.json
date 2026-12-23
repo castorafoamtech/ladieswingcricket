@@ -1,8 +1,91 @@
 {
-  "teams": [],
+  "teams": [
+    {
+      "name": "Bhayani Blasters",
+      "short": "BB",
+      "color": "#E8461E",
+      "owner": "",
+      "jersey": {
+        "primary": "#1A1A1A",
+        "secondary": "#E8461E",
+        "pattern": "solid"
+      }
+    },
+    {
+      "name": "Padmavati Panthers",
+      "short": "PP",
+      "color": "#1E6FD9",
+      "owner": "",
+      "logo": "/assets/teams/padmavati-panthers.jpg",
+      "jersey": {
+        "primary": "#0D2E6B",
+        "secondary": "#4CB848",
+        "pattern": "solid"
+      }
+    },
+    {
+      "name": "Spykar Strikers",
+      "short": "SS",
+      "color": "#E0283C",
+      "owner": "",
+      "logo": "/assets/teams/spykar-strikers.jpg",
+      "jersey": {
+        "primary": "#111111",
+        "secondary": "#E0283C",
+        "pattern": "solid"
+      }
+    },
+    {
+      "name": "Gautam Gladiators",
+      "short": "GG",
+      "color": "#2B2B2B",
+      "owner": "",
+      "logo": "/assets/teams/gautam-gladiators.jpg",
+      "jersey": {
+        "primary": "#1A1A1A",
+        "secondary": "#C9CED6",
+        "pattern": "solid"
+      }
+    },
+    {
+      "name": "SA Destroyers",
+      "short": "SAD",
+      "color": "#2563C9",
+      "owner": "",
+      "logo": "/assets/teams/sa-destroyers.jpg",
+      "jersey": {
+        "primary": "#1C2C5A",
+        "secondary": "#3A8DD9",
+        "pattern": "solid"
+      }
+    },
+    {
+      "name": "Skyline Champs",
+      "short": "SC",
+      "color": "#D4A73A",
+      "owner": "",
+      "logo": "/assets/teams/skyline-champs.jpg",
+      "jersey": {
+        "primary": "#111111",
+        "secondary": "#D4A73A",
+        "pattern": "solid"
+      }
+    }
+  ],
   "settings": {
-    "presentedBy": "",
-    "sponsors": [],
+    "presentedBy": "Investment & Precision Castings Ltd",
+    "sponsors": [
+      {
+        "role": "Title Sponsor",
+        "name": "Investment & Precision Castings Ltd (IPCL)",
+        "logo": "/assets/sponsors/ipcl.jpg"
+      },
+      {
+        "role": "Co-Sponsor",
+        "name": "Challenges \u2013 The Big Brand Shop",
+        "logo": "/assets/sponsors/challenges.jpg"
+      }
+    ],
     "purse": 5000000,
     "basePrice": 100000,
     "retainedPrice": 500000,
@@ -18,8 +101,9 @@
       }
     ],
     "eventName": "JITO Bhavnagar Cricket Auction",
-    "organiser": "JITO Bhavnagar Main Wing"
+    "organiser": "JITO Bhavnagar Main Wing",
+    "coSponsor": "Challenges"
   },
-  "version": 1,
+  "version": 2,
   "liveEdits": []
 }

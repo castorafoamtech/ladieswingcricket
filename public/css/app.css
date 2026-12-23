@@ -805,3 +805,6 @@ nav.main a{padding:10px 12px;letter-spacing:.1em}
 .pcard-x.compact .pc-t{min-height:104px;padding:12px 6px 10px}
 .pcard-x.compact .pc-t b{font-size:15px}
 @media (max-width:640px){.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p-info .pc-tags{justify-content:center}}
+.hero-brand .title-sp img{height:72px;background:#fff}
+.hero-brand .title-sp img.wide{height:72px}
+@media (max-width:640px){.hero-brand .title-sp img,.hero-brand .title-sp img.wide{height:56px}}

@@ -813,3 +813,34 @@ nav.main a{padding:10px 12px;letter-spacing:.1em}
 .hero-brand .sp-stack .title-sp small{min-width:110px;text-align:right}
 .hero-brand .sp-stack .title-sp:nth-child(n+2) img{height:56px}
 @media (max-width:640px){.hero-brand .sp-stack{border-left:0;padding-left:0;margin-left:0;width:100%;align-items:center}.hero-brand .sp-stack .title-sp small{min-width:0}}
+
+/* ===== centred hero + sponsors ===== */
+.hero{text-align:center}
+.hero .qpl-hero{margin:0 auto 14px}
+.hb-org{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 auto 6px}
+.hb-org small{font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.hb-org b{font-size:15px;color:var(--ink);font-weight:600}
+.hero-title{text-align:center}
+.hb-spons{display:flex;flex-direction:column;align-items:center;gap:16px;margin:22px auto 6px}
+.hb-sp{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hb-sp small{display:flex;align-items:center;gap:10px;font-family:var(--label);font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.hb-sp small::before,.hb-sp small::after{content:"";width:28px;height:1px;background:rgb(var(--fg) / .25)}
+.hb-sp .plate{background:#fff;border-radius:14px;padding:8px 14px;box-shadow:0 10px 30px -12px rgb(var(--sh) / calc(.5 * var(--sha)));display:flex;align-items:center;justify-content:center}
+.hb-sp .plate img{display:block;height:64px;width:auto;max-width:72vw;object-fit:contain;border-radius:6px}
+.hb-sp.main .plate img{height:92px}
+.hb-sp.main small{color:var(--yellow-deep,var(--ink))}
+.event-chips{justify-content:center}
+@media (max-width:640px){.hb-sp .plate img{height:52px}.hb-sp.main .plate img{height:72px}}
+/* footer centred */
+footer.site{text-align:center}
+footer .sponsors{justify-content:center;gap:28px}
+footer .sponsors>div{border-left:0!important;padding-left:0!important;display:flex;flex-direction:column;align-items:center;gap:8px}
+footer .copyright{justify-content:center;text-align:center}
+.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.team-grid{grid-template-columns:1fr}}
+.hb-org{margin-bottom:14px}
+.hb-sp .plate{padding:0;overflow:hidden}
+.hb-sp .plate img{border-radius:0}
+.hb-sp.main .plate{padding:6px 12px}
+footer .sponsors img{padding:0;overflow:hidden}

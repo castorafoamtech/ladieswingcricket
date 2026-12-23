@@ -119,8 +119,11 @@ export function homeView() {
   const header = (s) => {
     const st = s.settings;
     const sp = st.sponsors || [];
-    return `<section class="hero"><img class="qpl-hero" src="/assets/jito-bhavnagar.png" alt="JITO Bhavnagar"><div class="hero-brand"><div><small>Organised by</small><span><b>${esc(st.organiser || 'JITO Bhavnagar Main Wing')}</b></span>${st.presentedBy && !sp.some((x) => /title/i.test(x.role) && x.logo) ? `<span>Presented by <b>${esc(st.presentedBy)}</b>${st.coSponsor ? ` · with ${esc(st.coSponsor)}` : ''}</span>` : ''}</div><div class="sp-stack">${sp.filter((x) => x.logo && /title|co-?sponsor|powered|support|gift/i.test(x.role)).map((t) => `<div class="title-sp"><small>${esc(t.role)}</small><img src="${esc(t.logo)}" alt="${esc(t.name)}"${/powered|co-?sponsor/i.test(t.role) ? ' class="wide"' : /support|gift/i.test(t.role) ? ' class="sq"' : ''}></div>`).join('')}</div></div>
+    const logos = sp.filter((x) => x.logo && /title|co-?sponsor|powered|support|gift/i.test(x.role));
+    return `<section class="hero"><img class="qpl-hero" src="/assets/jito-bhavnagar.png" alt="JITO Bhavnagar">
+    <div class="hb-org"><small>Organised by</small><b>${esc(st.organiser || 'JITO Bhavnagar Main Wing')}</b></div>
     <div class="hero-title"><div class="l1">${esc(st.eventName || 'JITO Bhavnagar Cricket Auction')}</div><br><div class="l2"><span>Player Auction</span></div></div>
+    ${logos.length ? `<div class="hb-spons">${logos.map((t) => `<div class="hb-sp${/title/i.test(t.role) ? ' main' : ''}"><small>${esc(t.role)}</small><div class="plate"><img src="${esc(t.logo)}" alt="${esc(t.name)}"></div></div>`).join('')}</div>` : st.presentedBy ? `<div class="hb-org"><small>Presented by</small><b>${esc(st.presentedBy)}</b></div>` : ''}
     <div class="event-chips">${st.auctionDate ? `<span class="chip on">${icon('gavel')}Auction · ${esc(st.auctionDate)}${st.auctionVenue ? ' · ' + esc(st.auctionVenue) : ''}</span>` : ''}${st.date ? `<span class="chip">${icon('cal')}Tournament · ${esc(st.date)}</span>` : ''}${st.time ? `<span class="chip">${icon('clock')}${esc(st.time)}</span>` : ''}${st.venue ? `<span class="chip">${icon('pin')}${esc(st.venue)}</span>` : ''}</div></section>`;
   };
   const wire = () => {

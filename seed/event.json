@@ -89,7 +89,7 @@
     "purse": 5000000,
     "basePrice": 100000,
     "retainedPrice": 500000,
-    "squadSize": 8,
+    "squadSize": 10,
     "slabs": [
       {
         "upTo": 500000,
@@ -102,8 +102,11 @@
     ],
     "eventName": "JITO Bhavnagar Cricket Auction",
     "organiser": "JITO Bhavnagar Main Wing",
-    "coSponsor": "Challenges"
+    "coSponsor": "Challenges",
+    "enforcePurse": true,
+    "enforceReserve": true,
+    "enforceSquad": true
   },
-  "version": 3,
+  "version": 4,
   "liveEdits": []
 }

@@ -62,8 +62,8 @@ export function consoleView() {
     const c = s.auction.current; const amt = c ? nextBidAmount(s) : null;
     return s.teams.map((t, i) => {
       const st = teamStats(s, t); const lead = c && c.teamId === t.id;
-      let off = !c || lead; let note = `${st.left} left · ${inr(st.purseLeft)}`;
-      if (c && !lead) { const chk = window.__canBid(s, t, amt); if (!chk.ok) { off = true; note = chk.reason; } }
+      let off = !c || lead; let note = lead ? 'Leading · cannot raise own bid' : `${st.left} left · max ${inr(st.maxBid)}`;
+      if (c && !lead) { const chk = window.__canBid(s, t, amt); if (!chk.ok) { off = true; note = chk.reason === 'Purse limit' ? `Can't afford · max ${inr(st.maxBid)}` : chk.reason; } }
       return `<div class="padbtn ${lead ? 'lead' : ''} ${off && !lead ? 'off' : ''}" data-bid="${t.id}" style="--tc:${t.color}"><span class="key">${i < 9 ? i + 1 : ''}</span><img loading="lazy" decoding="async" src="${esc(logoOf(t))}" alt=""><b>${esc(t.name)}</b><div class="amt">${c ? inr(amt) : '—'}</div><small>${esc(note)}</small></div>`;
     }).join('');
   };

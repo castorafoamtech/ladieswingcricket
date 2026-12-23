@@ -1,5 +1,5 @@
 import { store } from './store.js';
-import { $, $$, esc, icon, inr, num, idx, counts, photoOf, pf, logoOf, jerseySVG, LEVEL, STATUS_LABEL, teamStats, nextBidAmount, playerBase, debounce, sleep } from './util.js';
+import { $, $$, esc, icon, inr, num, idx, counts, photoOf, pf, logoOf, jerseySVG, LEVEL, STATUS_LABEL, teamStats, nextBidAmount, playerBase, canBid, debounce, sleep } from './util.js';
 import { sfx, countTo, popEl } from './fx.js';
 
 export const levelBadge = (p) => {
@@ -35,6 +35,19 @@ export function profileCard(p, compact) {
   return `<div class="pcard-x ${compact ? 'compact' : ''}"><div class="pc-grid">${tiles.join('')}</div>${tags}</div>`;
 }
 
+
+/* live team bid strip: who can still bid on the player on the block */
+export function bidStripHTML(state) {
+  const c = state.auction.current; if (!c) return '';
+  const nb = nextBidAmount(state);
+  return state.teams.map((t) => {
+    const st = teamStats(state, t); const lead = c.teamId === t.id;
+    const chk = lead ? { ok: true } : canBid(state, t, nb);
+    const cls = lead ? 'lead' : chk.ok ? 'can' : 'out';
+    const note = lead ? 'Leading' : chk.ok ? `Max ${inr(st.maxBid)}` : chk.reason === 'Purse limit' ? `Can't afford ${inr(nb)}` : chk.reason;
+    return `<div class="bs ${cls}" style="--tc:${t.color}"><img src="${esc(logoOf(t))}" alt=""><div class="bs-t"><b>${esc(t.name)}</b><small>${esc(note)}</small></div><span class="bs-sl" title="slots left">${st.left}<i>slots</i></span></div>`;
+  }).join('');
+}
 /* ======================= HOME ======================= */
 export function stageHTML(state) {
   const a = state.auction; const { P, T } = idx(state);
@@ -55,7 +68,8 @@ export function stageHTML(state) {
         <div class="holder ${t ? '' : 'empty'}" id="sHolder" style="--tc:${t ? t.color : '#fff'}">${t ? `<img loading="lazy" decoding="async" class="logo" src="${esc(logoOf(t))}" alt=""><div class="who"><small>Highest bidder</small><b>${esc(t.name)}</b></div>` : 'Waiting for first bid…'}</div>
         <div class="next-line"><span>Next bid</span><b>${inr(nextBidAmount(state))}</b></div>
         <div class="bid-log" id="sLog">${c.bids.slice(-4).reverse().map((b) => { const bt = T.get(b.teamId); return bt ? `<div class="b"><img loading="lazy" decoding="async" src="${esc(logoOf(bt))}" alt=""><b>${esc(bt.name)}</b><span>${inr(b.amount)}</span></div>` : ''; }).join('')}</div>
-      </div></div>`;
+      </div></div>
+      <div class="bid-strip" id="sStrip">${bidStripHTML(state)}</div>`;
   }
   const ph = a.phase;
   const cnt = counts(state);
@@ -195,6 +209,7 @@ export function homeView() {
       const log = $('#sLog', box);
       if (log) log.innerHTML = c.bids.slice(-4).reverse().map((b) => { const bt = T.get(b.teamId); return bt ? `<div class="b"><img loading="lazy" decoding="async" src="${esc(logoOf(bt))}" alt=""><b>${esc(bt.name)}</b><span>${inr(b.amount)}</span></div>` : ''; }).join('');
     }
+    { const bs = $('#sStrip', box); if (bs) bs.innerHTML = bidStripHTML(s); }
     lastAmt = c.price; lastTeam = c.teamId;
   }
   return {

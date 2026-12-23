@@ -844,3 +844,24 @@ footer .copyright{justify-content:center;text-align:center}
 .hb-sp .plate img{border-radius:0}
 .hb-sp.main .plate{padding:6px 12px}
 footer .sponsors img{padding:0;overflow:hidden}
+
+/* ===== live team bid strip ===== */
+.bid-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+.bs{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:opacity .3s,filter .3s,transform .3s,border-color .3s}
+.bs img{width:38px;height:38px;border-radius:10px;object-fit:cover;background:#fff;flex:none}
+.bs-t{min-width:0;flex:1}
+.bs-t b{display:block;font-family:var(--head);font-weight:400;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-t small{display:block;font-size:11.5px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-sl{display:flex;flex-direction:column;align-items:center;font-family:var(--head);font-size:20px;line-height:1;color:#fff}
+.bs-sl i{font-style:normal;font-family:var(--label);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
+.bs.lead{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 26%,rgba(255,255,255,.04));box-shadow:0 0 0 1px var(--tc),0 10px 30px -10px var(--tc);transform:translateY(-2px)}
+.bs.lead small{color:#ffd36b;font-weight:700}
+.bs.out{opacity:.38;filter:grayscale(1)}
+.bs.out small{color:#ff9a9a}
+@media (max-width:1100px){.bid-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.bid-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage .bid-panel{container-type:inline-size}
+.stage .bid-amount{font-size:clamp(40px,16cqi,104px)}
+.bid-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.bid-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bid-strip{grid-template-columns:1fr;gap:6px}.bs{padding:7px 10px}.bs img{width:30px;height:30px}.bs-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.bs-t small{text-align:right}}

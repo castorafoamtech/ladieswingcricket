@@ -777,3 +777,31 @@ nav.main a{padding:10px 12px;letter-spacing:.1em}
 .hero .qpl-hero{width:clamp(170px,22vw,280px);background:#fff;padding:10px 16px;border-radius:16px;filter:drop-shadow(0 14px 34px rgba(15,27,80,.28))}
 .brand .emblem.qpl{height:44px;background:#fff;padding:3px 8px;border-radius:8px}
 #splash img.qpl{height:auto;width:min(300px,70vw);background:#fff;padding:14px 22px;border-radius:18px}
+
+/* ===== box cricket player card ===== */
+.pcard-x{margin-top:16px}
+.pc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pc-t{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:118px;padding:14px 8px 12px;border-radius:16px;background:var(--glass);border:1px solid var(--line);text-align:center;overflow:hidden}
+.pc-t b{font-family:var(--head);font-weight:400;font-size:17px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;color:var(--ink)}
+.pc-t small{font-family:var(--label);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.pc-age .ring{--a:.5;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--yellow) calc(var(--a)*360deg),rgb(var(--fg) / .14) 0);margin-bottom:auto}
+.pc-age .ring b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgb(var(--bg));font-size:24px}
+.pc-role svg{width:46px;height:46px;color:var(--yellow);margin-bottom:auto;filter:drop-shadow(0 6px 14px rgb(var(--sh) / calc(.35 * var(--sha))))}
+.pc-bat .gauge{width:84px;height:auto;margin-bottom:auto}
+.gauge .g-bg,.gauge .g-fg{fill:none;stroke-width:9;stroke-linecap:round}.gauge .g-bg{stroke:rgb(var(--fg) / .14)}.gauge .g-fg{stroke:var(--yellow)}
+.gauge .g-nd{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.gauge .g-hub{fill:var(--ink)}
+.pc-bat .hand{display:inline-grid;place-items:center;padding:1px 6px;border-radius:6px;background:var(--yellow);color:#0c1745;letter-spacing:.06em}
+.pc-bat .hand.l{background:#2fe38a}
+.pc-lv .bars{display:flex;align-items:flex-end;gap:5px;height:56px;margin-bottom:auto}
+.pc-lv .bars i{width:11px;border-radius:4px;background:rgb(var(--fg) / .16)}.pc-lv .bars i.f{background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 55%,transparent)}
+.pc-lv b{color:var(--c)}
+.pc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pc-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);background:var(--glass);color:var(--muted)}
+.pc-tag svg{width:16px;height:16px}
+.pc-tag.cap{color:#0c1745;background:linear-gradient(135deg,#ffd36b,#f5b82e);border-color:transparent;box-shadow:0 6px 18px rgba(245,184,46,.35)}
+.pc-tag i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.pc-tag.ok{color:#12a35a}.pc-tag.warn{color:#e8930c}
+.stage .pc-tag.ok{color:#2fe38a}.stage .pc-tag.warn{color:#ffc53d}
+.pcard-x.compact .pc-t{min-height:104px;padding:12px 6px 10px}
+.pcard-x.compact .pc-t b{font-size:15px}
+@media (max-width:640px){.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p-info .pc-tags{justify-content:center}}

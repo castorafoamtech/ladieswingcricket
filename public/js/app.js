@@ -1,7 +1,7 @@
 import { store, subscribe, connect, loadInitial, isAdmin, isOwner, setToken, api } from './store.js';
 import { $, $$, esc, icon, inr, idx, photoOf, pf, logoOf, LEVEL, STATUS_LABEL, sleep } from './util.js';
 import { sfx, confetti, soundOn, setSound, toast } from './fx.js';
-import { homeView, teamsView, teamView, playersView } from './views-public.js';
+import { homeView, teamsView, teamView, playersView, profileCard } from './views-public.js';
 import { adminLogin, consoleView, adminPlayersView, adminTeamsView, adminSettingsView, adminDataView } from './views-admin.js';
 
 /* ---------- background ---------- */
@@ -210,11 +210,10 @@ export function openPlayer(id, list) {
       <div class="pm"><div class="p-photo"><div class="frame"><img src="${esc(photoOf(p))}" alt=""${pf(p)}><div class="shine"></div></div></div>
       <div><div class="row" style="display:flex;gap:8px;margin-bottom:10px"><span class="chip ${p.status}">${STATUS_LABEL[p.status]}</span><span class="chip">${i + 1} / ${list.length}</span></div>
         <div class="nm">${esc(p.name)}</div>
-        <div class="level" style="--c:${lv.color};margin-top:16px"><div><div class="lab">Highest level of cricket played</div><div class="val">${lv.label}</div></div><div class="dots">${[1, 2, 3, 4].map((n) => `<i class="${n <= lv.dots ? 'f' : ''}"></i>`).join('')}</div></div>
+        ${profileCard(p)}
         <dl>
           ${s.settings.basePrice ? `<dt>Base price</dt><dd>${inr(p.basePrice || s.settings.basePrice)}</dd>` : ''}
           ${t ? `<dt>Team</dt><dd style="display:flex;align-items:center;gap:10px"><img src="${esc(logoOf(t))}" style="width:34px;height:34px;border-radius:10px;background:#fff;object-fit:contain" alt=""> ${esc(t.name)}</dd><dt>${p.status === 'retained' ? 'Retained' : 'Sold for'}</dt><dd style="font-family:var(--head);font-size:30px;color:var(--yellow);font-weight:400">${p.status === 'retained' && !p.price ? (p.retainRole === 'partner' ? 'Partner' : 'Captain') : inr(p.price)}</dd>` : ''}
-          ${ex.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}
         </dl>
         <div class="pm-nav"><button class="btn ghost" data-prev>${icon('back')} Previous</button><button class="btn ghost" data-x>${icon('x')} Close</button><button class="btn" data-next>Next ${icon('next')}</button></div>
       </div></div></div>`;

@@ -390,8 +390,18 @@ try {
 
 // Tidy form headers for display: "3. PLAYER ROLE " -> "Role"
 const titleCase = (v) => String(v || '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/(^|[\s.(\/-])([a-z])/g, (m, a, c) => a + c.toUpperCase());
+// only these reach the player card
+const CARD_FIELDS = new Set(['Age', 'Role', 'Hand', 'Style', 'Captain', 'Availability']);
 function colLabel(h) {
   const t = String(h || '').replace(/^\s*\d+\s*[.)]\s*/, '').replace(/\(.*?\)/g, '').trim();
+  // box cricket form: only these go on the player card
+  if (/^age\b/i.test(t)) return 'Age';
+  if (/batting hand/i.test(t)) return 'Hand';
+  if (/batting style/i.test(t)) return 'Style';
+  if (/bowling/i.test(t)) return 'Bowling';
+  if (/captain/i.test(t)) return 'Captain';
+  if (/availab/i.test(t)) return 'Availability';
+  if (/t-?shirt|previous|behind/i.test(t)) return '';
   if (/role/i.test(t)) return 'Role';
   if (/right hand|left hand|batting/i.test(t)) return 'Batting';
   if (/player type|type/i.test(t)) return 'Player type';
@@ -430,7 +440,7 @@ function importRows(headers, rows, mapping, mode) {
       if (mapped.has(i) || !h || !clean(r[i])) return;
       if (FILE.test(h)) return;
       if (PRIV.test(h)) { priv[h] = clean(r[i]); return; }
-      const lab = colLabel(h); let val = titleCase(clean(r[i]));
+      const lab = colLabel(h); if (!lab || !CARD_FIELDS.has(lab)) return; let val = titleCase(clean(r[i]));
       if (lab === 'Role' && /^both$/i.test(val)) val = 'All-rounder';
       extra[lab] = val;
     });

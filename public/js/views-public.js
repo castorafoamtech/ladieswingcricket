@@ -7,6 +7,34 @@ export const levelBadge = (p) => {
   return `<div class="level" style="--c:${lv.color}"><div><div class="lab">Highest level of cricket played</div><div class="val">${lv.label}</div></div><div class="dots">${[1, 2, 3, 4].map((n) => `<i class="${n <= lv.dots ? 'f' : ''}"></i>`).join('')}</div></div>`;
 };
 
+
+/* ---------- box cricket player card: age, role, batting, player type, captain, availability ---------- */
+const ROLE_ICON = {
+  bat: '<path d="M14.5 3.5l6 6-9.8 9.8a2 2 0 01-2.8 0l-3.2-3.2a2 2 0 010-2.8z" fill="currentColor" opacity=".9"/><path d="M5.2 18.8L2.5 21.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  ball: '<circle cx="12" cy="12" r="8.5" fill="currentColor"/><path d="M8 5.2c2.6 4.2 2.6 9.4 0 13.6M16 5.2c-2.6 4.2-2.6 9.4 0 13.6" stroke="#0c1745" stroke-width="1.3" fill="none" stroke-dasharray="1.6 1.6"/>',
+  keeper: '<path d="M6 21V8M12 21V8M18 21V8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4.5 5.5h6.5M13 5.5h6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  all: '<path d="M11 2.5l5 5-8.2 8.2a1.7 1.7 0 01-2.4 0l-2.6-2.6a1.7 1.7 0 010-2.4z" fill="currentColor" opacity=".9"/><circle cx="17" cy="17" r="4.6" fill="currentColor"/>',
+};
+const roleKey = (r) => /keep/i.test(r) ? 'keeper' : /all/i.test(r) ? 'all' : /bowl/i.test(r) ? 'ball' : 'bat';
+const STYLE_METER = [[/power/i, 4, 'Power hitter'], [/anywhere|fit/i, 3, 'Fits anywhere'], [/steady/i, 2, 'Steady'], [/lower/i, 1, 'Lower order']];
+function gauge(v) { // semicircle meter, v = 0..1
+  const a = Math.PI * (1 - v); const x = 50 + 38 * Math.cos(a); const y = 50 - 38 * Math.sin(a);
+  return `<svg viewBox="0 0 100 58" class="gauge"><path d="M12 50a38 38 0 0176 0" class="g-bg"/><path d="M12 50a38 38 0 0176 0" class="g-fg" style="stroke-dasharray:${(119.4 * v).toFixed(1)} 200"/><line x1="50" y1="50" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="g-nd"/><circle cx="50" cy="50" r="4.5" class="g-hub"/></svg>`;
+}
+export function profileCard(p, compact) {
+  const x = p.extra || {}; const lv = LEVEL[p.level] || LEVEL.no;
+  const age = parseInt(x.Age, 10); const role = x.Role || ''; const hand = x.Hand || ''; const style = x.Style || '';
+  const sm = STYLE_METER.find(([re]) => re.test(style)); const lh = /left/i.test(hand);
+  const cap = /^y/i.test(x.Captain || ''); const av = x.Availability || ''; const both = /both/i.test(av);
+  const tiles = [];
+  if (age) tiles.push(`<div class="pc-t pc-age"><div class="ring" style="--a:${Math.min(age, 70) / 70}"><b>${age}</b></div><small>Age</small></div>`);
+  if (role) tiles.push(`<div class="pc-t pc-role"><svg viewBox="0 0 24 24">${ROLE_ICON[roleKey(role)]}</svg><b>${esc(role.replace(/-/g, ' '))}</b><small>Role</small></div>`);
+  if (sm || hand) tiles.push(`<div class="pc-t pc-bat">${sm ? gauge(sm[1] / 4) : ''}<b>${sm ? sm[2] : ''}</b><small><span class="hand ${lh ? 'l' : 'r'}">${lh ? 'LH' : 'RH'}</span> Batting</small></div>`);
+  tiles.push(`<div class="pc-t pc-lv" style="--c:${lv.color}"><div class="bars">${[1, 2, 3, 4].map((n) => `<i class="${n <= lv.dots ? 'f' : ''}" style="height:${30 + n * 15}%"></i>`).join('')}</div><b>${lv.label}</b><small>Player type</small></div>`);
+  const tags = `<div class="pc-tags">${cap ? `<span class="pc-tag cap"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4z" fill="currentColor"/></svg>Captain material</span>` : `<span class="pc-tag mute">Not keen to captain</span>`}${av ? `<span class="pc-tag ${both ? 'ok' : 'warn'}"><i></i>${both ? 'Available both days' : 'Rescheduling to play'}</span>` : ''}</div>`;
+  return `<div class="pcard-x ${compact ? 'compact' : ''}"><div class="pc-grid">${tiles.join('')}</div>${tags}</div>`;
+}
+
 /* ======================= HOME ======================= */
 export function stageHTML(state) {
   const a = state.auction; const { P, T } = idx(state);
@@ -20,9 +48,8 @@ export function stageHTML(state) {
     <div class="stage-body">
       <div class="p-photo" id="sPhoto"><div class="no">#${done + 1}</div><div class="frame"><img loading="lazy" decoding="async" src="${esc(photoOf(p))}" alt=""${pf(p)}><div class="shine"></div></div></div>
       <div class="p-info"><div class="name">${esc(p.name)}</div>
-        <div class="row">${levelBadge(p)}</div>
         <div class="baseprice">Base price <b>${inr(playerBase(state, p))}</b></div>
-        ${ex.length ? `<div class="extras">${ex.map(([k, v]) => `<span class="chip">${esc(k)}: ${esc(v)}</span>`).join('')}</div>` : ''}</div>
+        ${profileCard(p, true)}</div>
       <div class="bid-panel"><div class="lbl">${c.bids.length ? 'Current bid' : 'Opening price'}</div>
         <div class="bid-amount" id="sAmt">${inr(c.price)}</div>
         <div class="holder ${t ? '' : 'empty'}" id="sHolder" style="--tc:${t ? t.color : '#fff'}">${t ? `<img loading="lazy" decoding="async" class="logo" src="${esc(logoOf(t))}" alt=""><div class="who"><small>Highest bidder</small><b>${esc(t.name)}</b></div>` : 'Waiting for first bid…'}</div>

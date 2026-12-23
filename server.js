@@ -369,6 +369,8 @@ app.post('/api/admin/import/preview', admin, wrap(async (req, res) => {
 // Import rules (seed/import.json): sheet to auto-load, names to leave out, retained owners, pinned auction slots
 let IMPORT_CFG = { sheetUrl: '', owners: {}, exclude: [], photoFocus: {}, retained: {}, rename: {}, pins: [] };
 try { IMPORT_CFG = { ...IMPORT_CFG, ...JSON.parse(fs.readFileSync(path.join(SEED_DIR, 'import.json'), 'utf8')) }; } catch { /* optional */ }
+// SHEET_URL (set on the host, kept out of the repo) overrides the sheet link in seed/import.json
+if (process.env.SHEET_URL) IMPORT_CFG.sheetUrl = process.env.SHEET_URL.trim();
 if (!state.settings.pins.length && (IMPORT_CFG.pins || []).length) state.settings.pins = IMPORT_CFG.pins;
 // Teams and sponsors (seed/event.json) are loaded once, on a fresh start
 let EV = {};

@@ -4,7 +4,9 @@
   "exclude": [],
   "photoFocus": {},
   "retained": {},
-  "rename": {},
+  "rename": {
+    "yes agree with all comeety rule": "Piyush"
+  },
   "pins": [],
   "levels": {},
   "waitlistNote": "",

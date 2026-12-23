@@ -446,7 +446,7 @@ function importRows(headers, rows, mapping, mode) {
     });
     const mob = Object.entries(priv).find(([h]) => /mobile|phone|whatsapp|contact/i.test(h));
     if (mob) priv.mobile = clean(mob[1]);
-    const ren = (IMPORT_CFG.rename || {})[phoneOf(priv.mobile)];
+    const ren = (IMPORT_CFG.rename || {})[phoneOf(priv.mobile)] || (IMPORT_CFG.rename || {})[norm(name)];
     if (ren) name = ren;
     const key = keyOf(name, phoneOf(priv.mobile));
     if (have.has(key) || (tsOf(priv) && haveTs.has(tsOf(priv) + '|' + phoneOf(priv.mobile)))) { skipped++; continue; }

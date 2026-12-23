@@ -3,23 +3,23 @@
     {
       "name": "Bhayani Blasters",
       "short": "BB",
+      "color": "#1E6FD9",
+      "owner": "",
+      "jersey": {
+        "primary": "#0D2E6B",
+        "secondary": "#4CB848",
+        "pattern": "solid"
+      },
+      "logo": "/assets/teams/bhayani-blasters.jpg"
+    },
+    {
+      "name": "Padmavati Panthers",
+      "short": "PP",
       "color": "#E8461E",
       "owner": "",
       "jersey": {
         "primary": "#1A1A1A",
         "secondary": "#E8461E",
-        "pattern": "solid"
-      }
-    },
-    {
-      "name": "Padmavati Panthers",
-      "short": "PP",
-      "color": "#1E6FD9",
-      "owner": "",
-      "logo": "/assets/teams/padmavati-panthers.jpg",
-      "jersey": {
-        "primary": "#0D2E6B",
-        "secondary": "#4CB848",
         "pattern": "solid"
       }
     },
@@ -104,6 +104,6 @@
     "organiser": "JITO Bhavnagar Main Wing",
     "coSponsor": "Challenges"
   },
-  "version": 2,
+  "version": 3,
   "liveEdits": []
 }

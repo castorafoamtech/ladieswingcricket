@@ -448,7 +448,7 @@ function importRows(headers, rows, mapping, mode) {
     });
     const mob = Object.entries(priv).find(([h]) => /mobile|phone|whatsapp|contact/i.test(h));
     if (mob) priv.mobile = clean(mob[1]);
-    const ren = (IMPORT_CFG.rename || {})[phoneOf(priv.mobile)] || (IMPORT_CFG.rename || {})[norm(name)];
+    const ren = (IMPORT_CFG.rename || {})[phoneOf(priv.mobile)] || (IMPORT_CFG.rename || {})[norm(name) + '#' + phoneOf(priv.mobile).slice(-4)] || (IMPORT_CFG.rename || {})[norm(name)];
     if (ren) name = ren;
     const key = keyOf(name, phoneOf(priv.mobile));
     if (have.has(key) || (tsOf(priv) && haveTs.has(tsOf(priv) + '|' + phoneOf(priv.mobile)))) { skipped++; continue; }
@@ -478,7 +478,7 @@ function importRows(headers, rows, mapping, mode) {
     E.setRetained(state, t.id, [{ playerId: p.id, price: state.settings.retainedPrice || 0 }]);
     t.owner = (IMPORT_CFG.owners || {})[teamName] || tc(clean(p.name)); retained++;
   }
-  applyLevelFixes();
+  applyLevelFixes(); applyPhotoOverrides();
   retained += applyCaptains();
   return { added, skipped, retained };
 }
@@ -583,7 +583,7 @@ if (applyLiveEdits()) save();
 if (state.players.length) {
   // players on the waiting list (seed/import.json "exclude") are kept out of the auction
   if (state.auction.phase === 'idle') { const nm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); const ex = new Set((IMPORT_CFG.exclude || []).map(nm)); state.players = state.players.filter((p) => { if (p.status !== 'pending') return true; if (ex.has(nm(p.name))) return false; const ts = p.priv && Object.entries(p.priv).find(([h]) => /timestamp/i.test(h)); return !(ts && IMPORT_CFG.closedAfter && tsVal(ts[1]) > tsVal(IMPORT_CFG.closedAfter)); }); }
-  applyLevelFixes();
+  applyLevelFixes(); applyPhotoOverrides();
   if (state.auction.phase === 'idle') {
     if ((state.meta.captainSeed || 0) < (EV.version || 1)) { reseedCaptains(); state.meta.captainSeed = EV.version || 1; }
     else applyCaptains();
@@ -616,6 +616,13 @@ setInterval(autoSync, 10 * 60 * 1000);
 
 // Download remote photos (Drive etc.) once, so the big screen never waits on Google
 let caching = false;
+// photos supplied by the organisers replace the form upload (seed/import.json "photos": { "player name": "/assets/players/x.jpg" })
+function applyPhotoOverrides() {
+  const nm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const map = IMPORT_CFG.photos || {}; let n = 0;
+  for (const p of state.players) { const ph = map[nm(p.name)]; if (ph && p.photo !== ph) { p.photo = ph; p.photoSrc = ''; n++; } }
+  return n;
+}
 async function cacheAllPhotos() {
   if (caching) return;
   caching = true;

@@ -11,8 +11,7 @@
   "exclude": [
     "yes agree with all comeety rule",
     "piyush",
-    "hiren jasvantray shah",
-    "mitesh shah"
+    "hiren jasvantray shah"
   ],
   "photoFocus": {},
   "retained": {
@@ -25,15 +24,21 @@
   },
   "rename": {
     "ishan": "Ishan Shah",
-    "sanjay mehata": "Sanjay Mehta"
+    "sanjay mehata": "Sanjay Mehta",
+    "parth shah#9889": "Parth Shah (Bantu)",
+    "kartik shah#1273": "Kartik Shah (KD)"
   },
   "pins": [],
   "levels": {},
-  "waitlistNote": "Waiting list: Mitesh Shah",
+  "waitlistNote": "",
   "closedAfter": "",
   "skipRows": [
     "21/12/2026 18:07:48",
     "23/12/2026 21:49:54",
-    "24/12/2026 19:22:40"
-  ]
+    "24/12/2026 19:22:40",
+    "24/12/2026 19:27:16"
+  ],
+  "photos": {
+    "rajan mehta": "/assets/players/rajan-mehta.jpg"
+  }
 }

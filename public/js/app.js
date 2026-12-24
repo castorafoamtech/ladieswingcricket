@@ -216,7 +216,8 @@ export function openPlayer(id, list) {
           ${t ? `<dt>Team</dt><dd style="display:flex;align-items:center;gap:10px"><img src="${esc(logoOf(t))}" style="width:34px;height:34px;border-radius:10px;background:#fff;object-fit:contain" alt=""> ${esc(t.name)}</dd><dt>${p.status === 'retained' ? 'Retained' : 'Sold for'}</dt><dd style="font-family:var(--head);font-size:30px;color:var(--yellow);font-weight:400">${p.status === 'retained' && !p.price ? (p.retainRole === 'partner' ? 'Partner' : 'Captain') : inr(p.price)}</dd>` : ''}
         </dl>
         <div class="pm-nav"><button class="btn ghost" data-prev>${icon('back')} Previous</button><button class="btn ghost" data-x>${icon('x')} Close</button><button class="btn" data-next>Next ${icon('next')}</button></div>
-      </div></div></div>`;
+      </div></div></div>
+      <div class="pm-dock"><button class="btn ghost" data-prev>${icon('back')} Prev</button><button class="btn ghost" data-x>${icon('x')} Close</button><button class="btn" data-next>Next ${icon('next')}</button></div>`;
   };
   let closed = false;
   const close = (fromPop) => { if (closed) return; closed = true; back.remove(); document.removeEventListener('keydown', modalKey); modalKey = null; window.removeEventListener('popstate', onPop); if (fromPop !== true && history.state && history.state.pm) history.back(); };

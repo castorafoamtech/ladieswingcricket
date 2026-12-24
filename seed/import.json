@@ -11,7 +11,8 @@
   "exclude": [
     "yes agree with all comeety rule",
     "piyush",
-    "hiren jasvantray shah"
+    "hiren jasvantray shah",
+    "mitesh shah"
   ],
   "photoFocus": {},
   "retained": {
@@ -23,13 +24,16 @@
     "Gautam Gladiators": "Chintan Parekh"
   },
   "rename": {
-    "ishan": "Ishan Shah"
+    "ishan": "Ishan Shah",
+    "sanjay mehata": "Sanjay Mehta"
   },
   "pins": [],
   "levels": {},
-  "waitlistNote": "",
+  "waitlistNote": "Waiting list: Mitesh Shah",
   "closedAfter": "",
   "skipRows": [
-    "23/12/2026 21:49:54"
+    "21/12/2026 18:07:48",
+    "23/12/2026 21:49:54",
+    "24/12/2026 19:22:40"
   ]
 }

@@ -11,7 +11,8 @@
   "exclude": [
     "yes agree with all comeety rule",
     "piyush",
-    "mittal k shah"
+    "mittal k shah",
+    "mitesh shah"
   ],
   "photoFocus": {},
   "retained": {
@@ -32,15 +33,14 @@
   },
   "pins": [],
   "levels": {},
-  "waitlistNote": "Waiting list: Mittal K Shah. Registrations closed after Mitesh Shah (24 Dec, 7:38 PM).",
+  "waitlistNote": "Waiting list: Mitesh Shah, Mittal K Shah. Registrations closed 24 Dec, 7:40 PM.",
   "closedAfter": "24/12/2026 19:40:00",
   "skipRows": [
-    "21/12/2026 18:07:48",
     "23/12/2026 21:49:54",
     "24/12/2026 19:22:40",
     "24/12/2026 19:27:16"
   ],
   "photos": {
-    "rajan mehta": "/assets/players/rajan-mehta.jpg"
+    "rajen mehta": "/assets/players/rajan-mehta.jpg"
   }
 }

@@ -19,17 +19,16 @@
   ],
   "photoFocus": {},
   "retained": {
+    "Bhayani Blasters": "Shrey Bhayani",
+    "Skyline Champs": "Chintan Shah",
     "Padmavati Panthers": "Nimesh Vora",
     "Spykar Strikers": "Ketan Shah",
-    "Gautam Gladiators": {
-      "name": "Parth Shah",
-      "mobileEnd": "9889"
-    },
-    "SA Destroyers": "Dr Kushal Doshi",
-    "Skyline Champs": "Vinay Shah",
-    "Bhayani Blasters": "Rushabh Bhayani"
+    "SA Destroyers": "Ishan Shah",
+    "Gautam Gladiators": "Chintan Parekh"
   },
-  "rename": {},
+  "rename": {
+    "ishan": "Ishan Shah"
+  },
   "pins": [],
   "levels": {},
   "waitlistNote": "Waiting list: Vishwas Shah, Mittal K Shah",

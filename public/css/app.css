@@ -865,3 +865,21 @@ footer .sponsors img{padding:0;overflow:hidden}
 .bid-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.bid-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.bid-strip{grid-template-columns:1fr;gap:6px}.bs{padding:7px 10px}.bs img{width:30px;height:30px}.bs-t{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.bs-t small{text-align:right}}
+
+/* ===== player pop-up: never clip the top; mobile layout centred and compact ===== */
+.modal-back{place-items:start center}
+.modal-back>.modal{margin-block:auto}
+@media (max-width:640px){
+  .modal-back{padding:10px 8px}
+  .pm{padding:18px 16px 20px;gap:14px;text-align:center}
+  .pm>div{width:100%}
+  .pm .p-photo{width:min(190px,50vw)}
+  .pm .row{justify-content:center}
+  .pm .nm{text-align:center}
+  .pm .pc-tags{justify-content:center}
+  .pm dl{grid-template-columns:auto auto;justify-content:center;align-items:center;text-align:left}
+  .pm-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex-wrap:nowrap}
+  .pm-nav .btn{min-width:0;padding:12px 6px;font-size:13px;justify-content:center;gap:4px}
+  .pm-nav .btn svg{width:15px;height:15px}
+  .modal .pm-close{margin:4px 0 0 8px}
+}

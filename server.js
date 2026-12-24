@@ -470,7 +470,9 @@ function importRows(headers, rows, mapping, mode) {
   for (const [teamName, playerName] of Object.entries(IMPORT_CFG.retained || {})) {
     const t = state.teams.find((x) => norm(x.name) === norm(teamName));
     const p = typeof playerName === 'object'
-      ? state.players.find((x) => phoneOf(x.priv && x.priv.mobile) === phoneOf(playerName.mobile))
+      ? state.players.find((x) => playerName.mobileEnd
+        ? norm(x.name) === norm(playerName.name || x.name) && phoneOf(x.priv && x.priv.mobile).endsWith(playerName.mobileEnd)
+        : phoneOf(x.priv && x.priv.mobile) === phoneOf(playerName.mobile))
       : state.players.find((x) => norm(x.name) === norm(playerName));
     if (!t || !p) { console.log('Retained not applied:', teamName, '/', playerName); continue; }
     E.setRetained(state, t.id, [{ playerId: p.id, price: state.settings.retainedPrice || 0 }]);

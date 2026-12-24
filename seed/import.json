@@ -1,6 +1,13 @@
 {
   "sheetUrl": "",
-  "owners": {},
+  "owners": {
+    "Padmavati Panthers": "Nimeshbhai Vora",
+    "Spykar Strikers": "Ketanbhai Shah",
+    "Gautam Gladiators": "Samirbhai Bhayani / Shitalbhai Bhayani",
+    "SA Destroyers": "Nayanbhai Shah",
+    "Skyline Champs": "Chintanbhai Shah",
+    "Bhayani Blasters": "Pankajbhai Bhayani"
+  },
   "exclude": [
     "yes agree with all comeety rule",
     "piyush",
@@ -8,14 +15,24 @@
     "mittal k shah",
     "mittal shah",
     "kalpesh shah",
-    "shripal vora"
+    "hiren jasvantray shah"
   ],
   "photoFocus": {},
-  "retained": {},
+  "retained": {
+    "Padmavati Panthers": "Nimesh Vora",
+    "Spykar Strikers": "Ketan Shah",
+    "Gautam Gladiators": {
+      "name": "Parth Shah",
+      "mobileEnd": "9889"
+    },
+    "SA Destroyers": "Dr Kushal Doshi",
+    "Skyline Champs": "Vinay Shah",
+    "Bhayani Blasters": "Rushabh Bhayani"
+  },
   "rename": {},
   "pins": [],
   "levels": {},
-  "waitlistNote": "Waiting list: Vishwas Shah, Mittal K Shah, Shripal Vora",
+  "waitlistNote": "Waiting list: Vishwas Shah, Mittal K Shah",
   "closedAfter": "",
   "skipRows": [
     "23/12/2026 21:49:54"

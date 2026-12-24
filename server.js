@@ -434,6 +434,8 @@ function importRows(headers, rows, mapping, mode) {
     for (const x of EV.teams || []) if (x.captain && (x.aliases || []).some((a) => norm(a) === norm(name))) name = x.captain;
     if (excluded.has(norm(name))) { skipped++; continue; }
     // registrations after the cut-off (seed/import.json "closedAfter") go to the waiting list, not the auction
+    // individual form responses to ignore, by timestamp (seed/import.json "skipRows"), e.g. an older duplicate submission
+    { const ti = headers.findIndex((h) => /timestamp/i.test(h)); if (ti >= 0 && (IMPORT_CFG.skipRows || []).includes(clean(r[ti]))) { skipped++; continue; } }
     { const ti = headers.findIndex((h) => /timestamp/i.test(h)); if (ti >= 0 && IMPORT_CFG.closedAfter && tsVal(r[ti]) > tsVal(IMPORT_CFG.closedAfter)) { skipped++; continue; } }
     const extra = {}; const priv = {};
     headers.forEach((h, i) => {
